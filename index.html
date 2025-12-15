@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Descubre tu camino vocacional a través de una experiencia interactiva diseñada para jóvenes en Colombia">
+    <meta name="keywords" content="orientación vocacional, carreras, universidades Colombia, test vocacional">
+    <title>Tu Camino - Orientación Vocacional Interactiva</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="map-world.css">
+    <link rel="stylesheet" href="enhanced-interactions.css">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Screens will be dynamically rendered here -->
+        <div id="screen-container"></div>
+
+        <!-- Progress indicator -->
+        <div id="progress-container" class="progress-container hidden">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-info">
+                <span id="progress-text">Camino 1 de 6</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="game-content.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="results-generator.js"></script>
+    <script src="map-controller.js"></script>
+    <script src="interactive-utils.js"></script>
+    <script src="ui-components.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

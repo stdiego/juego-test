@@ -1,0 +1,415 @@
+/* ========================================
+   PERSONAJES VISUALES CON CSS
+   Íconos grandes y animados para cada camino
+   ======================================== */
+
+.path-character {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--space-xl);
+    position: relative;
+    animation: characterFloat 4s ease-in-out infinite;
+}
+
+@keyframes characterFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+.character-icon {
+    font-size: 120px;
+    text-align: center;
+    line-height: 200px;
+    filter: drop-shadow(0 10px 40px currentColor);
+    animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* Auras de color por camino */
+.path-character.path-1 {
+    color: var(--accent-violet);
+}
+
+.path-character.path-2 {
+    color: var(--accent-neon-pink);
+}
+
+.path-character.path-3 {
+    color: var(--accent-lime);
+}
+
+.path-character.path-4 {
+    color: var(--accent-sunset);
+}
+
+.path-character.path-5 {
+    color: var(--accent-electric);
+}
+
+.path-character.path-6 {
+    color: var(--accent-violet);
+}
+
+/* ========================================
+   NAVEGACIÓN POR TECLADO
+   ======================================== */
+
+.option-card.keyboard-selected {
+    border-color: var(--accent-electric) !important;
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.6),
+        -4px 0 20px rgba(0, 255, 255, 0.4),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    transform: translateX(12px) scale(1.02);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.option-card.keyboard-selected::before {
+    transform: scaleY(1);
+    background: var(--accent-electric);
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 1000;
+    animation: slideInUp 0.5s var(--ease-smooth);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.keyboard-hint-key {
+    display: inline-block;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin: 0 4px;
+    color: var(--accent-electric);
+}
+
+/* ========================================
+   INDICADOR DE PROGRESO VISUAL
+   ======================================== */
+
+.visual-progress-indicator {
+    margin-bottom: var(--space-2xl);
+    text-align: center;
+}
+
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s var(--ease-smooth);
+}
+
+.progress-dot.completed {
+    background: var(--accent-lime);
+    box-shadow: 0 0 10px var(--accent-lime);
+}
+
+.progress-dot.current {
+    background: var(--accent-electric);
+    box-shadow: 0 0 15px var(--accent-electric);
+    transform: scale(1.5);
+    animation: currentDotPulse 2s ease infinite;
+}
+
+@keyframes currentDotPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.progress-dot.upcoming {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.progress-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: var(--font-mono);
+}
+
+/* ========================================
+   RADAR CHART PARA RESULTADOS
+   ======================================== */
+
+.results-radar-container {
+    max-width: 600px;
+    margin: var(--space-2xl) auto;
+    position: relative;
+}
+
+#radarChart {
+    display: block;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   TOOLTIP INTERACTIVO
+   ======================================== */
+
+.interactive-tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 10000;
+    max-width: 250px;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: tooltipFadeIn 0.2s;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   LAYOUT REORGANIZADO - DECISION NODE
+   ======================================== */
+
+.decision-screen {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-xl);
+}
+
+.decision-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+}
+
+.decision-title {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: var(--space-lg);
+    background: linear-gradient(135deg, #00FFFF, #FF006E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.narrative-section {
+    margin-bottom: var(--space-3xl);
+}
+
+.options-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* ========================================
+   LAYOUT REORGANIZADO - RESULTADOS
+   ======================================== */
+
+.results-screen {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-xl);
+}
+
+.results-hero {
+    text-align: center;
+    margin-bottom: var(--space-4xl);
+    padding: var(--space-3xl);
+    background: radial-gradient(circle at center, rgba(157, 78, 221, 0.2), transparent);
+    border-radius: var(--radius-xl);
+}
+
+.results-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--space-lg);
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-3xl);
+}
+
+.result-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.result-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-electric);
+    box-shadow: 0 12px 32px rgba(0, 255, 255, 0.2);
+}
+
+.result-card-title {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-md);
+    color: var(--accent-electric);
+}
+
+.result-card-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-electric), var(--accent-neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+}
+
+.result-card-description {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* ========================================
+   ANIMACIONES DE ENTRADA PARA RESULTADOS
+   ======================================== */
+
+.result-card {
+    opacity: 0;
+    animation: resultCardFadeIn 0.6s var(--ease-smooth) forwards;
+}
+
+.result-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.result-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.result-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.result-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.result-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.result-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+@keyframes resultCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   RESPONSIVE MEJORADO
+   ======================================== */
+
+@media (max-width: 768px) {
+    .path-character {
+        width: 150px;
+        height: 150px;
+    }
+
+    .character-icon {
+        font-size: 80px;
+        line-height: 150px;
+    }
+
+    .keyboard-hint {
+        bottom: var(--space-md);
+        right: var(--space-md);
+        font-size: 12px;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}

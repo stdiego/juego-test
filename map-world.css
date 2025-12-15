@@ -1,0 +1,392 @@
+/* ========================================
+   MAPA VISUAL DEL MUNDO - REDISEÑADO
+   ======================================== */
+
+.world-map-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl) var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Capa de partículas con efecto de profundidad */
+.world-map-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 110, 0.1) 0%, transparent 25%),
+        radial-gradient(circle at 40% 80%, rgba(157, 78, 221, 0.08) 0%, transparent 25%);
+    animation: orbitParticles 40s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes orbitParticles {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+
+    33% {
+        transform: translate(5%, -5%) scale(1.1);
+        opacity: 1;
+    }
+
+    66% {
+        transform: translate(-5%, 5%) scale(0.9);
+        opacity: 0.6;
+    }
+}
+
+/* Contenedor del mapa */
+.world-map {
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.map-header {
+    text-align: center;
+    margin-bottom: var(--space-4xl);
+    animation: floatIn 0.8s var(--ease-smooth) backwards;
+}
+
+.map-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: var(--space-lg);
+    background: linear-gradient(135deg, #00FFFF, #FF006E, #CCFF00);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 80px rgba(0, 255, 255, 0.3);
+}
+
+.map-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.map-progress {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    margin-top: var(--space-2xl);
+    flex-wrap: wrap;
+}
+
+.progress-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s var(--ease-smooth);
+    animation: floatIn 1s var(--ease-smooth) backwards;
+}
+
+.progress-stat-value {
+    font-weight: 700;
+    font-size: var(--text-xl);
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Grid del mapa de caminos */
+.paths-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    margin-top: var(--space-2xl);
+}
+
+/* Carta de camino */
+.path-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estados de la carta */
+.path-card.unlocked {
+    cursor: pointer;
+}
+
+.path-card.unlocked:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--accent-purple);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.path-card.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.path-card.completed {
+    border-color: var(--accent-green);
+    background: rgba(67, 233, 123, 0.05);
+}
+
+/* Icono del camino - Grande y decorativo */
+.path-icon-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+}
+
+.path-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 0 20px currentColor);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Colores específicos por camino */
+.path-card.path-1 .path-icon-container {
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-1 .path-icon {
+    color: var(--accent-purple);
+}
+
+.path-card.path-2 .path-icon-container {
+    background: radial-gradient(circle, rgba(245, 87, 108, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-2 .path-icon {
+    color: var(--accent-pink);
+}
+
+.path-card.path-3 .path-icon-container {
+    background: radial-gradient(circle, rgba(67, 233, 123, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-3 .path-icon {
+    color: var(--accent-green);
+}
+
+.path-card.path-4 .path-icon-container {
+    background: radial-gradient(circle, rgba(255, 165, 0, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-4 .path-icon {
+    color: #ffaa00;
+}
+
+.path-card.path-5 .path-icon-container {
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-5 .path-icon {
+    color: var(--accent-cyan);
+}
+
+.path-card.path-6 .path-icon-container {
+    background: radial-gradient(circle, rgba(186, 85, 211, 0.2) 0%, transparent 70%);
+}
+
+.path-card.path-6 .path-icon {
+    color: #ba55d3;
+}
+
+/* Contenido de la carta */
+.path-name {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+}
+
+.path-description {
+    font-size: var(--text-sm);
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    flex-grow: 1;
+}
+
+.path-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.path-nodes {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.path-nodes-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Insignia de estado */
+.path-badge {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.path-badge.locked {
+    background: rgba(108, 108, 142, 0.3);
+    color: var(--text-muted);
+}
+
+.path-badge.unlocked {
+    background: rgba(102, 126, 234, 0.3);
+    color: var(--accent-purple);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.path-badge.completed {
+    background: rgba(67, 233, 123, 0.3);
+    color: var(--accent-green);
+}
+
+/* Efecto de brillo al desbloquear */
+@keyframes unlockGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px 10px rgba(102, 126, 234, 0);
+        transform: scale(1.05);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+        transform: scale(1);
+    }
+}
+
+.path-card.just-unlocked {
+    animation: unlockGlow 1.5s ease-out;
+}
+
+/* Efecto de candado para bloqueados */
+.path-card.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Botón de comenzar resultados */
+.results-trigger {
+    text-align: center;
+    margin-top: var(--space-3xl);
+    padding: var(--space-xl);
+    background: rgba(67, 233, 123, 0.1);
+    border: 2px solid var(--accent-green);
+    border-radius: var(--radius-xl);
+}
+
+.results-trigger h3 {
+    color: var(--accent-green);
+    margin-bottom: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .paths-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .paths-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .path-card {
+        min-height: 240px;
+    }
+
+    .map-title {
+        font-size: var(--text-3xl);
+    }
+}
+
+/* Líneas conectoras entre caminos (decorativas) */
+.paths-grid::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(102, 126, 234, 0.2) 25%,
+            rgba(245, 87, 108, 0.2) 50%,
+            rgba(67, 233, 123, 0.2) 75%,
+            transparent 100%);
+    pointer-events: none;
+    opacity: 0.3;
+}
